@@ -67,6 +67,7 @@ if [ "$count" -eq 1 ]; then
     uci delete network.lan.gateway
     uci delete network.lan.dns
     uci commit network
+fi
 elif [ "$count" -gt 1 ]; then
     # 多网口设备配置
     # 配置WAN
