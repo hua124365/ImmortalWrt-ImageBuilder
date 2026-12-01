@@ -60,12 +60,14 @@ esac
 
 # 3. 配置网络
 if [ "$count" -eq 1 ]; then
-    # 单网口：改为静态IP，电脑直连就能访问后台
+    # 单网口：静态 IP + 网关 + 双 DNS
     uci set network.lan.proto='static'
     uci set network.lan.ipaddr='192.168.3.11'
     uci set network.lan.netmask='255.255.255.0'
-    uci delete network.lan.gateway
-    uci delete network.lan.dns
+    uci set network.lan.gateway='192.168.3.1'
+    uci -q delete network.lan.dns
+    uci add_list network.lan.dns='223.5.5.5'
+    uci add_list network.lan.dns='114.114.114.114'
     uci commit network
 fi
 elif [ "$count" -gt 1 ]; then
